@@ -35,6 +35,19 @@ This is the same idea as neverssl.com. A plain http page that never redirects, s
 
 It does not bypass authentication or break any encryption. It gets you to the login page reliably, on more networks, from a phone. Then you log in like normal.
 
+## iPhone kit
+
+iOS gives you no root, no MAC spoof of another device, and no tunnels from Safari. So the iPhone kit covers the two holes a phone can actually reach.
+
+- **Am I in** (`am-i-in.html`): checks 443 to any IP, whether encrypted DNS is reachable, and whether a normal hostname loads. It tells you in seconds if this network already leaks a path out.
+- **Encrypted DNS profile** (`dns.mobileconfig`): install it in Settings, General, VPN and Device Management. It switches iOS to DNS over HTTPS, which rides port 443. On a portal that only hijacks plain DNS, this gets you online with no login.
+- **Rotate your private MAC**: Settings, Wi-Fi, tap the (i), toggle Private Wi-Fi Address off and on. Portals that grant free minutes per device usually hand you a fresh window.
+
+## What it does not do
+
+A website can never grant wifi on a fully walled portal. The gate is enforced at the router, not in the browser, so no page can fake the login. McDonald's and most malls block everything until you authenticate. On those networks the only free path is a hotspot from a device that is already logged in, or logging in once. This kit finds and opens the portal, and exploits a DNS only gate when one exists. It does not break encryption and it does not fake authentication.
+
+
 ## Hosting
 
 GitHub Pages and Vercel both work for a static page. GitHub Pages is what this repo uses. The live copy is the guide and link launcher. For active probing on the go, download `index.html` and open it from your phone storage.
@@ -43,6 +56,7 @@ GitHub Pages and Vercel both work for a static page. GitHub Pages is what this r
 
 ```
 index.html          the whole site, one file
+am-i-in.html        network leak tester
 iphone.html         the iOS specific kit
 dns.mobileconfig    encrypted DNS profile for iOS
 assets/banner.svg   the header art
