@@ -43,6 +43,8 @@ GitHub Pages and Vercel both work for a static page. GitHub Pages is what this r
 
 ```
 index.html          the whole site, one file
+iphone.html         the iOS specific kit
+dns.mobileconfig    encrypted DNS profile for iOS
 assets/banner.svg   the header art
 LICENSE             MIT
 ```

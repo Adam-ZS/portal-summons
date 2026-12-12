@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>iPhone wifi kit</title>
+<style>
+  :root{--bg:#0b0d10;--panel:#141820;--line:#232a34;--ink:#ece7dc;--dim:#8f979f;--faint:#5c6570;
+    --amber:#e0a458;--amber2:#f3c27e;--ok:#6fcf8c;--bad:#e06c68;--warn:#e3b455;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Inter",ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+    background-image:radial-gradient(900px 460px at 50% -10%,rgba(224,164,88,.12),transparent 60%)}
+  a{color:var(--amber2);text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:rgba(11,13,16,.7);backdrop-filter:blur(8px);position:sticky;top:0}
+  .nav{display:flex;align-items:center;gap:12px;height:58px;max-width:760px;margin:0 auto;padding:0 20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.05em}
+  .brand svg{width:24px;height:24px}
+  .nav .sp{flex:1}.nav a{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+  h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:40px 0 10px;letter-spacing:-.02em;font-weight:800}
+  .lede{color:var(--dim);margin:0 0 24px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+  .step p{color:var(--dim);font-size:14.5px;margin:8px 0 0}
+  .step code{font-family:var(--mono);font-size:12.5px;color:var(--amber2);background:#0f1319;padding:1px 6px;border-radius:5px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;margin-top:12px}
+  .btn.primary{background:linear-gradient(180deg,#e8b06b,#d99a4c);color:#1a1206;border-color:transparent}
+  .warnbox{border:1px solid #3a2f1d;background:rgba(224,164,88,.06);border-radius:12px;padding:14px 16px;
+    color:#d8c7a6;font-size:13.5px;margin:22px 0}
+  .fine{color:var(--faint);font-size:12.5px;margin:26px 0 60px;border-top:1px solid var(--line);padding-top:18px}
+  .test{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+  .test h3{margin:0 0 8px;font-size:16px}
+  .tr{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;padding:7px 0;border-bottom:1px dashed #20262f}
+  .tr:last-child{border-bottom:0}
+  .v{font-weight:600}.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}.v.wait{color:var(--faint)}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#e0a458" stroke-width="1.4" opacity=".5"/><circle cx="16" cy="16" r="9" fill="none" stroke="#e0a458" stroke-width="1.4" opacity=".75"/><circle cx="16" cy="16" r="3.4" fill="#f3c27e"/></svg>PORTAL SUMMONS</div>
+  <div class="sp"></div>
+  <a href="./index.html">home</a>
+</nav></header>
+
+<main class="wrap">
+  <h1>iPhone wifi kit</h1>
+  <p class="lede">An iPhone gives you no root, no MAC spoof, and no tunnels in the browser. So this is the honest set of moves that actually work on iOS, plus a tester for the one case that gives you free internet: a network that only hijacks DNS.</p>
+
+  <div class="warnbox">No website can hand you wifi on a fully walled portal. The lock lives at the gateway. These steps exploit the two holes a phone can reach: a rotating MAC, and encrypted DNS over 443.</div>
+
+  <div class="test">
+    <h3>Does this network leak?</h3>
+    <div class="tr"><span>443 to any IP</span><span class="v wait" id="v443">testing</span></div>
+    <div class="tr"><span>encrypted DNS (DoH) reachable</span><span class="v wait" id="vdoh">testing</span></div>
+    <div class="tr"><span>normal hostname loads</span><span class="v wait" id="vname">testing</span></div>
+    <p style="color:var(--dim);font-size:13px;margin:12px 0 0" id="hint">If 443 shows open, an encrypted DNS profile below can get you out with no login. If all are blocked, you need the portal.</p>
+  </div>
+
+  <div class="step">
+    <span class="tag">step 1</span>
+    <h3>Rotate your private MAC</h3>
+    <p>Settings, Wi-Fi, tap the (i) next to the network, then toggle <code>Private Wi-Fi Address</code> off and on. iOS assigns a new random MAC. Portals that give free minutes per device often hand you a fresh window. Repeat when it runs out.</p>
+  </div>
+
+  <div class="step">
+    <span class="tag">step 2</span>
+    <h3>Install encrypted DNS</h3>
+    <p>If the tester shows 443 open but hostnames dead, the portal is only hijacking plain DNS. This profile switches iOS to DNS over HTTPS, which rides 443 and skips their resolver entirely.</p>
+    <a class="btn primary" href="./dns.mobileconfig" download="portal-summons-dns.mobileconfig">Download DNS profile</a>
+    <p>After download: Settings, General, VPN and Device Management, install the profile, then turn on the encrypted DNS.</p>
+  </div>
+
+  <div class="step">
+    <span class="tag">step 3</span>
+    <h3>Find the portal if it hides</h3>
+    <p>If nothing pops and you still need to log in, open the kit and sweep the gateway. The chip that answers is your portal, one tap opens it.</p>
+    <a class="btn" href="./index.html">Open the kit</a>
+  </div>
+
+  <div class="step">
+    <span class="tag">when it fails</span>
+    <h3>Fully walled networks</h3>
+    <p>McDonald's and most malls block everything but their portal until you authenticate. No website, profile, or app can fake that. The only free path left is sharing an already logged in device's hotspot, or logging in once.</p>
+  </div>
+
+  <p class="fine">Educational use only. Use on networks and devices you have permission to use. The DNS profile is a standard privacy setting, not an exploit.</p>
+</main>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function mark(id,ok){var e=el(id);e.className='v '+(ok===null?'wait':ok?'ok':'bad');e.textContent=ok===null?'testing':ok?'open':'blocked';}
+  function t(url){
+    return new Promise(function(res){
+      var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},4000);
+      fetch(url,{mode:'no-cors',cache:'no-store',signal:ctl.signal})
+        .then(function(){clearTimeout(to);res(true);})
+        .catch(function(){clearTimeout(to);res(false);});
+    });
+  }
+  Promise.all([
+    t('https://1.1.1.1/cdn-cgi/trace?_='+Date.now()),
+    t('https://cloudflare-dns.com/dns-query?_='+Date.now()),
+    t('https://example.com/favicon.ico?_='+Date.now())
+  ]).then(function(r){
+    mark('v443',r[0]);mark('vdoh',r[1]);mark('vname',r[2]);
+    if(r[2]){el('hint').textContent='Hostnames load. You are already online, just browse.';}
+    else if(r[0]||r[1]){el('hint').textContent='443 is open. Install the DNS profile below. It should get you online with no login.';}
+    else{el('hint').textContent='Everything is walled. This portal needs a real login, no website can fake it.';}
+  });
+})();
+</script>
+</body>
+</html>
