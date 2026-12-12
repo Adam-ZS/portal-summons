@@ -29,9 +29,11 @@ https://adam-zs.github.io/portal-summons/
 
 Pages served over https cannot send http requests to local gateways, so the page switches to link mode automatically when hosted. Tapping a row or a chip navigates to the portal. Open the file from storage to run the probes on their own.
 
-## Why not just neverssl
+## Similar to neverssl.com, upgraded
 
-neverssl is one plain http URL that never redirects, so a portal can intercept it. That gives you a single shot, and nothing if the portal hijacks DNS or only answers its own host. This page checks seven endpoints, sweeps the gateway, and tells you what answered.
+This is the same idea as neverssl.com. A plain http page that never redirects, so a captive portal can intercept it and put its login screen in front of you. neverssl gives you one URL and one shot. This gives you seven detectors, a gateway sweep for when nothing even resolves, and phone first one tap links. Same purpose, more reach.
+
+It does not bypass authentication or break any encryption. It gets you to the login page reliably, on more networks, from a phone. Then you log in like normal.
 
 ## Hosting
 
