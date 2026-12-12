@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Portal Summons">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d10"/>
+      <stop offset="1" stop-color="#0f131a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#e0a458" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#e0a458" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#e0a458" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e0a458" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e0a458" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#glow)"/>
+
+  <!-- faint grid -->
+  <g stroke="#1b2028" stroke-width="1">
+    <path d="M0 80h1200M0 160h1200M0 240h1200"/>
+    <path d="M100 0v320M300 0v320M500 0v320M700 0v320M900 0v320M1100 0v320"/>
+  </g>
+
+  <!-- radar -->
+  <g transform="translate(950 160)">
+    <circle r="150" fill="url(#rad)"/>
+    <circle r="150" fill="none" stroke="#242b34"/>
+    <circle r="105" fill="none" stroke="#242b34"/>
+    <circle r="60" fill="none" stroke="#242b34"/>
+    <line x1="-150" y1="0" x2="150" y2="0" stroke="#1e242c"/>
+    <line x1="0" y1="-150" x2="0" y2="150" stroke="#1e242c"/>
+    <path d="M0 0 L0 -150 A150 150 0 0 1 106 -106 Z" fill="#e0a458" opacity="0.13"/>
+    <line x1="0" y1="0" x2="0" y2="-150" stroke="#f3c27e" stroke-width="2" opacity="0.85"/>
+    <circle cx="58" cy="-72" r="4" fill="#6fcf8c"/>
+    <circle cx="58" cy="-72" r="10" fill="none" stroke="#6fcf8c" stroke-width="1.4" opacity="0.6"/>
+    <circle cx="-70" cy="46" r="4" fill="#6fcf8c"/>
+    <circle cx="-70" cy="46" r="10" fill="none" stroke="#6fcf8c" stroke-width="1.4" opacity="0.6"/>
+    <circle r="4" fill="#f3c27e"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="80" y="118" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" letter-spacing="7" fill="#e0a458">CAPTIVE PORTAL FIELD KIT</text>
+  <text x="80" y="182" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="58" font-weight="800" fill="#ece7dc" letter-spacing="-1.5">Portal Summons</text>
+  <text x="80" y="224" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#8f979f">Find the portal. Read the network. One static file.</text>
+
+  <rect x="80" y="252" width="150" height="30" rx="7" fill="#141820" stroke="#2a323c"/>
+  <text x="155" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#6fcf8c">no backend</text>
+  <rect x="242" y="252" width="150" height="30" rx="7" fill="#141820" stroke="#2a323c"/>
+  <text x="317" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#e0a458">educational</text>
+</svg>
